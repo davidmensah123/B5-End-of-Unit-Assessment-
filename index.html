@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B5 Homeostasis and Response End of Unit Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .sticky-header { position: sticky; top: 0; z-index: 50; }
+        .question-card { transition: all 0.3s ease; }
+        .question-card:focus-within { border-color: #3b82f6; ring: 2px; ring-color: #bfdbfe; }
+        textarea { resize: vertical; min-height: 150px; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen pb-20">
+
+    <!-- Header / Progress Bar -->
+    <header class="sticky-header bg-white shadow-sm border-b border-slate-200 px-4 py-3">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-xl font-bold text-slate-800">B5 Homeostasis and Response End of Unit Assessment</h1>
+                <p class="text-sm text-slate-500">Interactive Exam Simulation</p>
+            </div>
+            <div id="timer-display" class="bg-slate-800 text-white px-4 py-2 rounded-lg font-mono text-xl font-bold">
+                30:00
+            </div>
+        </div>
+        <div class="max-w-4xl mx-auto mt-2 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-blue-500 w-0 transition-all duration-500"></div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-4 mt-6 space-y-8">
+        
+        <div id="exam-content" class="space-y-10">
+            <!-- Question 1 -->
+            <section class="question-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex justify-between mb-4">
+                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Question 1</span>
+                    <span class="text-slate-400 text-sm font-medium">6 Marks</span>
+                </div>
+                <p class="text-slate-800 font-semibold mb-4 leading-relaxed">
+                    A doctor is comparing how two patients manage their blood glucose levels:<br>
+                    <span class="font-normal text-slate-600">
+                        Patient A has Type 1 diabetes and injects insulin regularly.<br>
+                        Patient B has Type 2 diabetes and controls their condition through diet and exercise.
+                    </span>
+                </p>
+                <p class="text-slate-700 mb-4 italic">Evaluate how hormones control blood glucose levels in healthy individuals and explain how the two types of diabetes can be managed.</p>
+                <textarea id="q1" placeholder="Write your scientific evaluation here..." class="w-full p-4 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" oninput="updateProgress()"></textarea>
+            </section>
+
+            <!-- Question 2 -->
+            <section class="question-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex justify-between mb-4">
+                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Question 2</span>
+                    <span class="text-slate-400 text-sm font-medium">6 Marks</span>
+                </div>
+                <p class="text-slate-800 font-semibold mb-4 leading-relaxed">
+                    A 25-year-old woman is considering different methods of contraception. She has read that hormonal contraceptives, such as the combined oral contraceptive pill, work by altering the levels of reproductive hormones.
+                </p>
+                <p class="text-slate-700 mb-4 italic">Explain how hormonal contraceptives prevent pregnancy and discuss the advantages and potential side effects of using these methods in real-life situations.</p>
+                <textarea id="q2" placeholder="Explain the physiological mechanisms and real-life considerations..." class="w-full p-4 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" oninput="updateProgress()"></textarea>
+            </section>
+
+            <!-- Question 3 -->
+            <section class="question-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex justify-between mb-4">
+                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Question 3</span>
+                    <span class="text-slate-400 text-sm font-medium">6 Marks</span>
+                </div>
+                <p class="text-slate-800 font-semibold mb-4 leading-relaxed">
+                    A person is bitten by a venomous snake. Some snake venoms contain chemicals that affect synapses in the nervous system.
+                </p>
+                <p class="text-slate-700 mb-4 italic">Explain how snake venom can interfere with synaptic transmission and discuss how this understanding can be applied in real-life medical treatment.</p>
+                <textarea id="q3" placeholder="Detail the synaptic process and medical applications..." class="w-full p-4 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" oninput="updateProgress()"></textarea>
+            </section>
+
+            <!-- Question 4 -->
+            <section class="question-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex justify-between mb-4">
+                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Question 4</span>
+                    <span class="text-slate-400 text-sm font-medium">6 Marks</span>
+                </div>
+                <p class="text-slate-800 font-semibold mb-4 leading-relaxed">
+                    The British Army uses reaction time tests during recruitment. A student wants to investigate how different factors affect reaction time using a computer program.
+                </p>
+                <p class="text-slate-700 mb-4 italic">Evaluate how this investigation could be designed and carried out safely and fairly to obtain valid and reliable results.</p>
+                <textarea id="q4" placeholder="Describe the experimental design, variables, and safety..." class="w-full p-4 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" oninput="updateProgress()"></textarea>
+            </section>
+
+            <div class="flex justify-center pt-6">
+                <button onclick="finishExam()" id="submit-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-12 py-4 rounded-2xl shadow-lg transform active:scale-95 transition-all text-xl">
+                    Submit Final Responses
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results-section" class="hidden space-y-6">
+            <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-xl text-center">
+                <h2 class="text-3xl font-bold text-slate-900 mb-2">Examination Result</h2>
+                <div id="grade-badge" class="inline-block px-6 py-2 rounded-full text-white font-bold text-2xl mb-6">
+                    GRADE 9
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4 mb-8">
+                    <div class="bg-slate-50 p-4 rounded-xl">
+                        <p class="text-xs text-slate-500 uppercase font-bold tracking-widest">Score</p>
+                        <p id="final-score" class="text-3xl font-bold text-slate-800">0 / 24</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl">
+                        <p class="text-xs text-slate-500 uppercase font-bold tracking-widest">Percentage</p>
+                        <p id="final-percent" class="text-3xl font-bold text-slate-800">0%</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl">
+                        <p class="text-xs text-slate-500 uppercase font-bold tracking-widest">Time Taken</p>
+                        <p id="final-time" class="text-3xl font-bold text-slate-800">00:00</p>
+                    </div>
+                </div>
+
+                <div id="feedback-container" class="text-left space-y-6">
+                    <!-- Individual Feedback injected here -->
+                </div>
+
+                <button onclick="window.location.reload()" class="mt-10 text-slate-400 hover:text-slate-600 font-medium">Restart Practice</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let timeLeft = 30 * 60; // 30 minutes in seconds
+        let timerInterval;
+        const totalMarks = 24;
+
+        // Marking Criteria
+        const criteria = {
+            q1: {
+                keywords: ["insulin", "glucagon", "pancreas", "liver", "glycogen", "glucose", "Type 1", "Type 2", "diet", "exercise"],
+                feedback: "Key elements: Role of Pancreas (Insulin/Glucagon), Liver conversion (Glucose/Glycogen), Type 1 (Insulin production failure) vs Type 2 (Insulin resistance)."
+            },
+            q2: {
+                keywords: ["oestrogen", "progesterone", "ovulation", "egg", "cervix", "mucus", "advantage", "side effect", "hormone"],
+                feedback: "Key elements: Inhibition of FSH/LH (stopping ovulation), thickening of cervical mucus, thinning of uterus lining, and real-world evaluation (reliability vs side effects)."
+            },
+            q3: {
+                keywords: ["neurotransmitter", "receptor", "blocking", "impulse", "diffusion", "neurotoxin", "paralysis", "antivenom", "medical"],
+                feedback: "Key elements: Diffusion across gap, binding to receptors, blocking signal transmission, and application in muscle relaxants or pain management."
+            },
+            q4: {
+                keywords: ["independent variable", "dependent variable", "control", "repeat", "mean", "validity", "reliability", "computer", "reaction time"],
+                feedback: "Key elements: Clear factor (e.g. caffeine), measuring reaction time in ms, controlling age/gender/fatigue, and ensuring reliability through repeats."
+            }
+        };
+
+        window.onload = function() {
+            startTimer();
+        };
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const display = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            const timerEl = document.getElementById('timer-display');
+            timerEl.innerText = display;
+            
+            if (timeLeft < 300) { // Last 5 minutes
+                timerEl.classList.remove('bg-slate-800');
+                timerEl.classList.add('bg-red-600', 'animate-pulse');
+            }
+        }
+
+        function updateProgress() {
+            const textareas = document.querySelectorAll('textarea');
+            let filled = 0;
+            textareas.forEach(ta => { if (ta.value.trim().length > 20) filled++; });
+            const percent = (filled / textareas.length) * 100;
+            document.getElementById('progress-bar').style.width = percent + '%';
+        }
+
+        function calculateMark(id, studentText) {
+            const text = studentText.toLowerCase();
+            const words = text.split(/\s+/).length;
+            let mark = 0;
+            
+            if (words < 10) return { mark: 0, foundKeywords: [] };
+
+            const foundKeywords = criteria[id].keywords.filter(k => text.includes(k.toLowerCase()));
+            const keywordCount = foundKeywords.length;
+            
+            if (keywordCount >= 7) mark = 6;
+            else if (keywordCount >= 5) mark = 5;
+            else if (keywordCount >= 4) mark = 4;
+            else if (keywordCount >= 3) mark = 3;
+            else if (keywordCount >= 2) mark = 2;
+            else if (keywordCount >= 1) mark = 1;
+            
+            if (words > 100 && mark < 6) mark++;
+            if (mark > 6) mark = 6;
+
+            return { mark, foundKeywords };
+        }
+
+        function getGrade(percent) {
+            if (percent >= 75) return { grade: "Grade 9", color: "bg-emerald-600" };
+            if (percent >= 70) return { grade: "Grade 8", color: "bg-emerald-500" };
+            if (percent >= 60) return { grade: "Grade 7", color: "bg-teal-500" };
+            if (percent >= 50) return { grade: "Grade 6", color: "bg-cyan-500" };
+            if (percent >= 45) return { grade: "Grade 5", color: "bg-blue-500" };
+            if (percent >= 40) return { grade: "Grade 4", color: "bg-indigo-500" };
+            if (percent >= 30) return { grade: "Grade 3", color: "bg-yellow-500" };
+            if (percent >= 20) return { grade: "Grade 2", color: "bg-orange-500" };
+            if (percent >= 10) return { grade: "Grade 1", color: "bg-red-500" };
+            return { grade: "U", color: "bg-red-700" };
+        }
+
+        function finishExam() {
+            clearInterval(timerInterval);
+            const timeTaken = 1800 - timeLeft;
+            const mins = Math.floor(timeTaken / 60);
+            const secs = timeTaken % 60;
+
+            let totalStudentMarks = 0;
+            const feedbackHTML = [];
+
+            ['q1', 'q2', 'q3', 'q4'].forEach((id, index) => {
+                const response = document.getElementById(id).value;
+                const result = calculateMark(id, response);
+                totalStudentMarks += result.mark;
+
+                feedbackHTML.push(`
+                    <div class="border-l-4 border-slate-200 pl-4 py-2">
+                        <h4 class="font-bold text-slate-800">Question ${index + 1} Feedback (${result.mark}/6)</h4>
+                        <p class="text-sm text-slate-600 mt-1">${criteria[id].feedback}</p>
+                        <p class="text-xs font-semibold text-blue-600 mt-2 uppercase tracking-tighter">Keywords detected: ${result.foundKeywords.length > 0 ? result.foundKeywords.join(', ') : 'None'}</p>
+                    </div>
+                `);
+            });
+
+            const percent = Math.round((totalStudentMarks / totalMarks) * 100);
+            const gradeInfo = getGrade(percent);
+
+            document.getElementById('exam-content').classList.add('hidden');
+            document.getElementById('results-section').classList.remove('hidden');
+            document.getElementById('final-score').innerText = `${totalStudentMarks} / ${totalMarks}`;
+            document.getElementById('final-percent').innerText = `${percent}%`;
+            document.getElementById('final-time').innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            
+            const badge = document.getElementById('grade-badge');
+            badge.innerText = gradeInfo.grade;
+            badge.className = `inline-block px-6 py-2 rounded-full text-white font-bold text-2xl mb-6 ${gradeInfo.color}`;
+
+            document.getElementById('feedback-container').innerHTML = feedbackHTML.join('');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
